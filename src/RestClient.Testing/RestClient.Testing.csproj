@@ -7,18 +7,19 @@
     <PackageId>Mafesoft.RestClient.Testing</PackageId>
     <Product>RestClient</Product>
     <Title>Mafesoft.RestClient.Testing</Title>
-    <Version>3.2.0</Version>
+    <Version>3.2.1</Version>
     <Description>Test helpers for Mafesoft.RestClient: a fake server (RestTest) that intercepts the requests of Rest.Build() and of IRestClientFactory, with configurable responses and call assertions. Test framework agnostic.</Description>
     <PackageTags>rest-client, restclient, mafesoft, testing, fake, mock, http, fluent</PackageTags>
     <!-- Only the current version: the full history is in CHANGELOG.md -->
     <PackageReleaseNotes>
-      First version of the package: RestTest fake server and call assertions
+      3.2.1 (no breaking changes)
+      - No changes to the library code: same features as 3.2.0
+      - Requires Mafesoft.RestClient 3.2.1
 
       Full changelog: https://github.com/fmazzant/RestClient/blob/main/CHANGELOG.md
     </PackageReleaseNotes>
-    <!-- New package: there is no released version to compare with yet.
-         After the first release set PackageValidationBaselineVersion to it (or remove this line). -->
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
+    <!-- First released version of this package (3.2.0): the API is compared with it -->
+    <PackageValidationBaselineVersion>3.2.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
