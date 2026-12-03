@@ -5,6 +5,17 @@ All notable changes to the `Mafesoft.RestClient*` packages (`Mafe.RestClient*` u
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.1] - 2026-12-02
+
+No changes to the library code: same features as 3.2.0.
+
+### Changed
+
+- Dependencies: `Microsoft.Extensions.Http`, `Microsoft.Extensions.Logging.Abstractions`,
+  `System.Diagnostics.DiagnosticSource` and `System.Net.ServerSentEvents` 10.0.15 (were 10.0.14).
+- Package validation against 3.2.0 (was 3.0.0), and the 3.2.0 API moved to `PublicAPI.Shipped.txt`.
+- Dependabot: grouped minor and patch NuGet updates, at most 5 open pull requests, major updates ignored.
+
 ## [3.2.0] - 2026-11-14
 
 ### Added

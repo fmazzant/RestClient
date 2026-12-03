@@ -5,18 +5,19 @@
     <AssemblyName>Mafesoft.$(MSBuildProjectName)</AssemblyName>
     <RootNamespace>Mafesoft.RestClient</RootNamespace>
 
-    <!-- NuGet package metadata. The publish workflow checks that the git tag (v3.0.0)
+    <!-- NuGet package metadata. The publish workflow checks that the git tag (v3.2.1)
          matches Version, here, in Mafesoft.RestClient.Extensions.DependencyInjection and in Mafesoft.RestClient.Testing. -->
     <PackageId>Mafesoft.RestClient</PackageId>
     <Product>RestClient</Product>
     <Title>Mafesoft.RestClient</Title>
-    <Version>3.2.0</Version>
+    <Version>3.2.1</Version>
     <Description>RestClient is a fluent library for .NET that helps you to consume REST services.</Description>
     <PackageTags>rest-client, c-sharp, dotnet-standard, dotnet-core, dotnet-framework, http-client, restclient, mafesoft, xml, json, rest, fluent</PackageTags>
     <!-- Only the current version: the full history is in CHANGELOG.md -->
     <PackageReleaseNotes>
-      3.1.1 (no breaking changes)
-      - No changes to the library code: same features as 3.1.0 (build and tests only)
+      3.2.1 (no breaking changes)
+      - No changes to the library code: same features as 3.2.0
+      - Dependencies updated: Microsoft.Extensions.Logging.Abstractions, System.Diagnostics.DiagnosticSource and System.Net.ServerSentEvents 10.0.15
 
       Full changelog: https://github.com/fmazzant/RestClient/blob/main/CHANGELOG.md
     </PackageReleaseNotes>

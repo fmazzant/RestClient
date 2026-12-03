@@ -17,6 +17,29 @@ Mafesoft.RestClient.MultipartFormData.AddFile(string! name, byte[]! content, str
 Mafesoft.RestClient.MultipartFormData.AddFile(string! name, string! filePath, string? contentType = null) -> Mafesoft.RestClient.MultipartFormData!
 Mafesoft.RestClient.MultipartFormData.AddFile(string! name, System.Func<System.IO.Stream!>! contentFactory, string! fileName, string? contentType = null) -> Mafesoft.RestClient.MultipartFormData!
 Mafesoft.RestClient.MultipartFormData.AddFile(string! name, System.IO.Stream! content, string! fileName, string? contentType = null) -> Mafesoft.RestClient.MultipartFormData!
+Mafesoft.RestClient.OAuth2ClientAuthentication
+Mafesoft.RestClient.OAuth2ClientAuthentication.BasicHeader = 1 -> Mafesoft.RestClient.OAuth2ClientAuthentication
+Mafesoft.RestClient.OAuth2ClientAuthentication.RequestBody = 0 -> Mafesoft.RestClient.OAuth2ClientAuthentication
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.Cache.get -> Mafesoft.RestClient.OAuth2TokenCache?
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.Cache.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientAuthentication.get -> Mafesoft.RestClient.OAuth2ClientAuthentication
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientAuthentication.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientId.get -> string?
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientId.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientSecret.get -> string?
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.ClientSecret.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.OAuth2ClientCredentialsOptions() -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.Parameters.get -> System.Collections.Generic.IDictionary<string!, string!>!
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.RefreshBeforeExpiration.get -> System.TimeSpan
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.RefreshBeforeExpiration.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.Scopes.get -> System.Collections.Generic.IEnumerable<string!>?
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.Scopes.set -> void
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.TokenEndpoint.get -> System.Uri?
+Mafesoft.RestClient.OAuth2ClientCredentialsOptions.TokenEndpoint.set -> void
+Mafesoft.RestClient.OAuth2TokenCache
+Mafesoft.RestClient.OAuth2TokenCache.Clear() -> void
+Mafesoft.RestClient.OAuth2TokenCache.OAuth2TokenCache() -> void
 Mafesoft.RestClient.PreCompletedEventArgs
 Mafesoft.RestClient.PreCompletedEventArgs.IsCompleted.get -> bool
 Mafesoft.RestClient.PreCompletedEventArgs.PreCompletedEventArgs() -> void
@@ -80,6 +103,7 @@ Mafesoft.RestClient.RestBuilder.NetworkCredential(string! username, string! pass
 Mafesoft.RestClient.RestBuilder.NetworkCredential(string! username, System.Security.SecureString! password) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.NetworkCredential(string! username, System.Security.SecureString! password, string! domain) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.NetworkCredential(System.Func<System.Net.ICredentials?>! credential) -> Mafesoft.RestClient.RestBuilder!
+Mafesoft.RestClient.RestBuilder.OAuth2ClientCredentials(System.Action<Mafesoft.RestClient.OAuth2ClientCredentialsOptions!>! configure) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.OnCompleted(System.Action<Mafesoft.RestClient.CompletedEventArgs!>? onCompleted) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.OnConfigureHttpClient(System.Action<System.Net.Http.HttpClient!>? onHttpClient) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.OnDownloadProgress(System.Action<Mafesoft.RestClient.ProgressEventArgs!>? onProgress) -> Mafesoft.RestClient.RestBuilder!
@@ -128,6 +152,7 @@ Mafesoft.RestClient.RestBuilder.Timeout(System.TimeSpan timeOut) -> Mafesoft.Res
 Mafesoft.RestClient.RestBuilder.Url(string! url) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.Url(System.Uri! uri) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.UseHttpClient(System.Net.Http.HttpClient? httpClient) -> Mafesoft.RestClient.RestBuilder!
+Mafesoft.RestClient.RestBuilder.WithSerializer(Mafesoft.RestClient.Serialization.IRestSerializer! serializer) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestBuilder.Xml(System.Xml.XmlReaderSettings? readerOptions = null, System.Xml.XmlWriterSettings? writerOptions = null) -> Mafesoft.RestClient.RestBuilder!
 Mafesoft.RestClient.RestClientTelemetry
 Mafesoft.RestClient.RestParameter
@@ -178,8 +203,14 @@ Mafesoft.RestClient.RestResult.Version.get -> System.Version?
 Mafesoft.RestClient.RestResult<T>
 Mafesoft.RestClient.RestResult<T>.Content.get -> T?
 Mafesoft.RestClient.RestResult<T>.EnsureSuccessStatusCode() -> Mafesoft.RestClient.RestResult<T>!
+Mafesoft.RestClient.Serialization.IAsyncRestSerializer
+Mafesoft.RestClient.Serialization.IAsyncRestSerializer.DeserializeAsync(System.IO.Stream! stream, System.Type! type, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<object?>!
 Mafesoft.RestClient.Serialization.IAsyncSerializerContent
 Mafesoft.RestClient.Serialization.IAsyncSerializerContent.DeserializeObjectAsync(System.IO.Stream! stream, System.Type! typeOf, object? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<object?>!
+Mafesoft.RestClient.Serialization.IRestSerializer
+Mafesoft.RestClient.Serialization.IRestSerializer.Deserialize(string! value, System.Type! type) -> object?
+Mafesoft.RestClient.Serialization.IRestSerializer.MediaType.get -> string!
+Mafesoft.RestClient.Serialization.IRestSerializer.Serialize(object? value, System.Type! type) -> string!
 Mafesoft.RestClient.Serialization.ISerializerContent
 Mafesoft.RestClient.Serialization.ISerializerContent.DeserializeObject(string! value, System.Type! typeOf, object? options = null) -> object?
 Mafesoft.RestClient.Serialization.ISerializerContent.MediaTypeAsString.get -> string!
@@ -190,11 +221,24 @@ Mafesoft.RestClient.Serialization.Json.JSON.DeserializeObjectAsync(System.IO.Str
 Mafesoft.RestClient.Serialization.Json.JSON.JSON() -> void
 Mafesoft.RestClient.Serialization.Json.JSON.MediaTypeAsString.get -> string!
 Mafesoft.RestClient.Serialization.Json.JSON.SerializeObject(object? value, System.Type! typeOf, object? options = null) -> string!
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.Deserialize(string! value, System.Type! type) -> object?
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.DeserializeAsync(System.IO.Stream! stream, System.Type! type, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<object?>!
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.MediaType.get -> string!
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.Options.get -> System.Text.Json.JsonSerializerOptions!
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.Serialize(object? value, System.Type! type) -> string!
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.SystemTextJsonSerializer(System.Text.Json.JsonSerializerOptions? options = null) -> void
+Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.SystemTextJsonSerializer(System.Text.Json.Serialization.JsonSerializerContext! context) -> void
 Mafesoft.RestClient.Serialization.Xml.XML
 Mafesoft.RestClient.Serialization.Xml.XML.DeserializeObject(string! value, System.Type! typeOf, object? options = null) -> object?
 Mafesoft.RestClient.Serialization.Xml.XML.MediaTypeAsString.get -> string!
 Mafesoft.RestClient.Serialization.Xml.XML.SerializeObject(object? value, System.Type! typeOf, object? options = null) -> string!
 Mafesoft.RestClient.Serialization.Xml.XML.XML() -> void
+Mafesoft.RestClient.Serialization.Xml.XmlRestSerializer
+Mafesoft.RestClient.Serialization.Xml.XmlRestSerializer.Deserialize(string! value, System.Type! type) -> object?
+Mafesoft.RestClient.Serialization.Xml.XmlRestSerializer.MediaType.get -> string!
+Mafesoft.RestClient.Serialization.Xml.XmlRestSerializer.Serialize(object? value, System.Type! type) -> string!
+Mafesoft.RestClient.Serialization.Xml.XmlRestSerializer.XmlRestSerializer(System.Xml.XmlReaderSettings? readerSettings = null, System.Xml.XmlWriterSettings? writerSettings = null) -> void
 Mafesoft.RestClient.StartEventArgs
 Mafesoft.RestClient.StartEventArgs.Cancel.get -> bool
 Mafesoft.RestClient.StartEventArgs.Cancel.set -> void
@@ -204,4 +248,5 @@ Mafesoft.RestClient.StartEventArgs.Url.get -> string!
 static Mafesoft.RestClient.Rest.Build() -> Mafesoft.RestClient.RestBuilder!
 static Mafesoft.RestClient.Rest.Build(System.Net.Http.HttpClient! httpClient) -> Mafesoft.RestClient.RestBuilder!
 static Mafesoft.RestClient.Serialization.Json.JSON.DefaultOptions.get -> System.Text.Json.JsonSerializerOptions!
+static Mafesoft.RestClient.Serialization.Json.SystemTextJsonSerializer.DefaultOptions.get -> System.Text.Json.JsonSerializerOptions!
 static readonly Mafesoft.RestClient.RestProperties.DefaultTimeout -> System.TimeSpan
