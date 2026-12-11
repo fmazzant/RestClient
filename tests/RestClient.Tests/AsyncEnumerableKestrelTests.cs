@@ -119,6 +119,25 @@ namespace Mafesoft.RestClient.Tests
         public async Task Memory_does_not_grow_with_the_number_of_items()
         {
             const int count = 200_000;
+
+            // The enumeration runs in its own method: once it has completed, its state machine (which holds the
+            // foreach variable) and the enumerator (which holds Current) are unreachable, so the last item read
+            // is not kept alive by this method.
+            (int received, List<WeakReference> samples) = await ReadAndSampleAsync(count);
+
+            // ~25 MB of JSON, ~50 MB of objects if they were kept: no sampled item survives a full collection.
+            // GC.GetTotalMemory is not used because it is process-wide and other test classes run in parallel.
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+
+            Assert.Equal(count, received);
+            Assert.Equal(count / 10_000, samples.Count);
+            Assert.All(samples, sample => Assert.False(sample.IsAlive));
+        }
+
+        private async Task<(int Received, List<WeakReference> Samples)> ReadAndSampleAsync(int count)
+        {
             var samples = new List<WeakReference>();
             int received = 0;
 
@@ -132,15 +151,7 @@ namespace Mafesoft.RestClient.Tests
                 received++;
             }
 
-            // ~25 MB of JSON, ~50 MB of objects if they were kept: no sampled item survives a full collection.
-            // GC.GetTotalMemory is not used because it is process-wide and other test classes run in parallel.
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-
-            Assert.Equal(count, received);
-            Assert.Equal(count / 10_000, samples.Count);
-            Assert.All(samples, sample => Assert.False(sample.IsAlive));
+            return (received, samples);
         }
 
         [Fact]
