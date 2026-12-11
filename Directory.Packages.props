@@ -16,7 +16,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
     <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="10.0.15" />
     <PackageVersion Include="System.Net.ServerSentEvents" Version="10.0.15" />
-    <PackageVersion Include="System.Text.Json" Version="10.0.14" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <!-- Tests (tests/) -->
