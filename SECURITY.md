@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 3.0.x (`Mafesoft.RestClient*`) | :white_check_mark: |
+| 3.x (`Mafesoft.RestClient*`) | :white_check_mark: |
 | < 3.0 (`Mafe.RestClient*`) | :x: |
 
 The `Mafe.RestClient*` packages are deprecated: migrate to `Mafesoft.RestClient*`
