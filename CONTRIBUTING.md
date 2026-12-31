@@ -68,7 +68,8 @@ README.
 
 ## Releasing (maintainers)
 
-1. Set the same `<Version>` in both `.csproj` files.
+1. Set the same `<Version>` in the three `.csproj` files under `src/` (Mafesoft.RestClient,
+   Mafesoft.RestClient.Extensions.DependencyInjection and Mafesoft.RestClient.Testing).
 2. Optionally, in `CHANGELOG.md` replace `Unreleased` with the release date (`## [3.0.0] - 2026-12-01`):
    the workflow does not check it.
 3. Move the content of `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt`.

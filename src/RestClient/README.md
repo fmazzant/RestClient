@@ -8,8 +8,9 @@
 [![Mafe.RestClient downloads](https://img.shields.io/nuget/dt/Mafe.RestClient?style=flat-square&label=Mafe.RestClient%20downloads)](https://www.nuget.org/packages/Mafe.RestClient)
 
 A fluent and immutable builder over `HttpClient` to consume REST services: pooled connections, retry with backoff,
-refresh token, timeout, JSON (System.Text.Json, Native AOT ready) or XML serialization, multipart and form-url-encoded
-uploads, upload/download progress, `ILogger` logging, OpenTelemetry tracing and metrics. The result is a `RestResult<T>`
+refresh token, OAuth2 client credentials, timeout, JSON (System.Text.Json, Native AOT ready), XML or custom
+serializers, multipart and form-url-encoded uploads, upload/download progress, JSON arrays and Server-Sent Events as
+`IAsyncEnumerable<T>`, `ILogger` logging, OpenTelemetry tracing and metrics. The result is a `RestResult<T>`
 (status code, headers, content, error) instead of an exception.
 
 Target frameworks: .NET 10, .NET 8, .NET Standard 2.1, .NET Standard 2.0 (.NET Framework 4.6.2+, Xamarin, Unity).
@@ -40,6 +41,7 @@ RestResult<User> created = await api.Command("users").Payload(new User { Name = 
 
 To register the builders in the dependency injection container, on top of `IHttpClientFactory`, use
 [Mafesoft.RestClient.Extensions.DependencyInjection](https://www.nuget.org/packages/Mafesoft.RestClient.Extensions.DependencyInjection).
+To fake the server in the unit tests, use [Mafesoft.RestClient.Testing](https://www.nuget.org/packages/Mafesoft.RestClient.Testing).
 
 ## Links
 
